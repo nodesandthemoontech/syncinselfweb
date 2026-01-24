@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  
+  /* Color mappings for shadcn */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+  
+  /* Font families */
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-lora: 'Lora', Georgia, 'Times New Roman', serif;
+  
+  --font-family-heading: var(--font-inter);
+  --font-family-body: var(--font-lora);
+  --font-family-sans: var(--font-inter);
+  --font-family-serif: var(--font-lora);
+}
+
+:root {
+  /* Radius */
+  --radius: 0.75rem;
+  
+  /* Color tokens - Soft, neutral, grounded, emotionally calming */
+  --background: 60 9% 98%;
+  --foreground: 30 6% 18%;
+
+  --card: 60 9% 95%;
+  --card-foreground: 30 6% 18%;
+
+  --popover: 60 9% 98%;
+  --popover-foreground: 30 6% 18%;
+
+  --primary: 145 9% 40%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 35 15% 55%;
+  --secondary-foreground: 30 6% 18%;
+
+  --muted: 60 5% 90%;
+  --muted-foreground: 30 4% 45%;
+
+  --accent: 205 12% 47%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 60 5% 88%;
+  --input: 60 5% 88%;
+  --ring: 145 9% 40%;
+
+  /* Chart colors - muted, calm */
+  --chart-1: 145 9% 40%;
+  --chart-2: 35 15% 55%;
+  --chart-3: 205 12% 47%;
+  --chart-4: 60 5% 70%;
+  --chart-5: 30 6% 50%;
+
+  /* Sidebar colors */
+  --sidebar: 60 9% 98%;
+  --sidebar-foreground: 30 6% 18%;
+  --sidebar-primary: 145 9% 40%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 60 5% 90%;
+  --sidebar-accent-foreground: 30 6% 18%;
+  --sidebar-border: 60 5% 88%;
+  --sidebar-ring: 145 9% 40%;
+}
+
+.dark {
+  --background: 30 6% 10%;
+  --foreground: 60 9% 98%;
+
+  --card: 30 6% 15%;
+  --card-foreground: 60 9% 98%;
+
+  --popover: 30 6% 15%;
+  --popover-foreground: 60 9% 98%;
+
+  --primary: 145 9% 50%;
+  --primary-foreground: 30 6% 10%;
+
+  --secondary: 35 15% 35%;
+  --secondary-foreground: 60 9% 98%;
+
+  --muted: 30 6% 20%;
+  --muted-foreground: 60 5% 70%;
+
+  --accent: 205 12% 55%;
+  --accent-foreground: 30 6% 10%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 30 6% 25%;
+  --input: 30 6% 25%;
+  --ring: 145 9% 50%;
+
+  --chart-1: 145 9% 50%;
+  --chart-2: 35 15% 45%;
+  --chart-3: 205 12% 55%;
+  --chart-4: 60 5% 60%;
+  --chart-5: 30 6% 65%;
+
+  --sidebar: 30 6% 12%;
+  --sidebar-foreground: 60 9% 98%;
+  --sidebar-primary: 145 9% 50%;
+  --sidebar-primary-foreground: 30 6% 10%;
+  --sidebar-accent: 30 6% 20%;
+  --sidebar-accent-foreground: 60 9% 98%;
+  --sidebar-border: 30 6% 25%;
+  --sidebar-ring: 145 9% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-lora);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Typography - Headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-inter);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: hsl(var(--foreground));
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+    font-weight: 600;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+    font-weight: 600;
+  }
+  
+  h4 {
+    @apply text-xl md:text-2xl;
+    font-weight: 500;
+  }
+  
+  h5 {
+    @apply text-lg md:text-xl;
+    font-weight: 500;
+  }
+  
+  h6 {
+    @apply text-base md:text-lg;
+    font-weight: 500;
+  }
+  
+  /* Typography - Paragraphs */
+  p {
+    font-family: var(--font-lora);
+    color: hsl(var(--muted-foreground));
+    max-width: 65ch;
+    line-height: 1.8;
+  }
+  
+  /* Long-form content optimization */
+  article p,
+  .prose p {
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Links */
+  a {
+    @apply text-primary transition-colors duration-200;
+  }
+  
+  a:hover {
+    @apply text-primary/80;
+  }
+  
+  /* Base UI Patterns - Cards */
+  .card-base {
+    @apply bg-card text-card-foreground border border-border rounded-xl;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+  }
+  
+  /* Base UI Patterns - Buttons */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground rounded-lg px-6 py-2.5;
+    @apply font-inter font-medium;
+    @apply transition-opacity duration-200;
+    @apply hover:opacity-90 active:opacity-80;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground rounded-lg px-6 py-2.5;
+    @apply font-inter font-medium;
+    @apply transition-opacity duration-200;
+    @apply hover:opacity-90 active:opacity-80;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+  
+  /* Base UI Patterns - Inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  textarea,
+  select {
+    @apply bg-background border border-input rounded-lg px-4 py-2.5;
+    @apply text-foreground placeholder:text-muted-foreground;
+    @apply transition-colors duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply border-ring;
+  }
+}
+
+/* Utility classes for font families */
+.font-heading {
+  font-family: var(--font-inter);
+}
+
+.font-body {
+  font-family: var(--font-lora);
+}
+
+/* Responsive spacing utilities */
+@layer utilities {
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-padding {
+    @apply px-4 sm:px-6 lg:px-12 xl:px-16;
+  }
+  
+  /* Reading width optimization */
+  .reading-width {
+    max-width: 65ch;
+  }
+  
+  .reading-width-wide {
+    max-width: 75ch;
+  }
+}
